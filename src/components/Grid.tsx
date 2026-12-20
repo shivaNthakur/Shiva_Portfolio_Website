@@ -1,27 +1,29 @@
-import { section } from 'motion/react-client';
-import React from 'react'
-import { BentoGrid, BentoGridItem } from './ui/bento-grid';
-import { gridItems } from '@/data';
+import { gridItems } from "@/data";
+import TechStack from "@/components/TechStack";
+import { BentoGrid, BentoGridItem } from "./ui/bento-grid";
 
 function Grid() {
   return (
-    <section id='#about'>
-        <BentoGrid>
-            {gridItems.map((item,i) => (
-                <BentoGridItem 
-                    id={item.id}
-                    key={item.id}
-                    title={item.title}
-                    description={item.description}
-                    className={item.className}
-                    img={item.img}
-                    imgClassName={item.imgClassName}
-                    titleClassName={item.titleClassName}
-                    spareImg={item.spareImg}
-                />
-            ))}
+    <>
+      <section id="about">
+        <BentoGrid className="md:grid-cols-2 lg:grid-cols-3">
+          {gridItems.map((item) => (
+            <BentoGridItem
+              id={item.id}
+              key={item.id}
+              title={item.title}
+              description={item.description}
+              className={item.className}
+              img={item.img}
+              imgClassName={item.imgClassName}
+              titleClassName={item.titleClassName}
+              spareImg={item.spareImg}
+            />
+          ))}
         </BentoGrid>
-    </section>
+      </section>
+      <TechStack />
+    </>
   );
 }
 
