@@ -44,8 +44,7 @@ const TechStack = () => {
             variants={cardVariants}
             className="h-full rounded-3xl border border-white/[.1] p-6 shadow-input transition-shadow hover:shadow-xl"
             style={{
-              background:
-                "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
+              background: "var(--surface-gradient)",
             }}
           >
             <h3 className="mb-5 text-lg font-semibold text-white md:text-xl">
@@ -57,7 +56,7 @@ const TechStack = () => {
                   key={item}
                   whileHover={{ y: -2, scale: 1.03 }}
                   transition={{ duration: 0.15 }}
-                  className="max-w-full whitespace-normal break-words rounded-full border border-purple/30 bg-[#10132E] px-3 py-1.5 text-sm leading-5 text-[#C1C2D3]"
+                  className="max-w-full whitespace-normal break-words rounded-full border border-purple/30 bg-[var(--surface-2)] px-3 py-1.5 text-sm leading-5 text-white-200"
                 >
                   {item}
                 </motion.span>

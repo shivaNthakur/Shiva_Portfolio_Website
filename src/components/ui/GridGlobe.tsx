@@ -1,27 +1,38 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
+import { useTheme } from "next-themes";
 
 const World = dynamic(() => import("./Globe").then((m) => m.World), {
   ssr: false,
 });
 
+const getThemeColor = (token: string, fallback: string) => {
+  if (typeof document === "undefined") return fallback;
+  return (
+    getComputedStyle(document.documentElement).getPropertyValue(token).trim() ||
+    fallback
+  );
+};
+
 const GridGlobe = () => {
+  const activeTheme = useTheme().resolvedTheme ?? "dark";
+  const fallbackColor = (dark: string, light: string) =>
+    activeTheme === "dark" ? dark : light;
   const globeConfig = {
     pointSize: 4,
-    globeColor: "#062056",
+    globeColor: getThemeColor("--globe-base", fallbackColor("#062056", "#DCE4EF")),
     showAtmosphere: true,
-    atmosphereColor: "#FFFFFF",
+    atmosphereColor: getThemeColor("--globe-atmosphere", fallbackColor("#FFFFFF", "#2F5BFF")),
     atmosphereAltitude: 0.1,
-    emissive: "#062056",
+    emissive: getThemeColor("--globe-base", fallbackColor("#062056", "#DCE4EF")),
     emissiveIntensity: 0.1,
     shininess: 0.9,
-    polygonColor: "rgba(255,255,255,0.7)",
-    ambientLight: "#38bdf8",
-    directionalLeftLight: "#ffffff",
-    directionalTopLight: "#ffffff",
-    pointLight: "#ffffff",
+    polygonColor: getThemeColor("--globe-polygon", fallbackColor("rgba(255,255,255,0.7)", "rgba(11,27,51,0.25)")),
+    ambientLight: getThemeColor("--globe-light", fallbackColor("#38bdf8", "#2F5BFF")),
+    directionalLeftLight: getThemeColor("--globe-dark-light", fallbackColor("#ffffff", "#4A5B75")),
+    directionalTopLight: getThemeColor("--globe-dark-light", fallbackColor("#ffffff", "#4A5B75")),
+    pointLight: getThemeColor("--globe-dark-light", fallbackColor("#ffffff", "#4A5B75")),
     arcTime: 1000,
     arcLength: 0.9,
     rings: 1,
@@ -30,7 +41,11 @@ const GridGlobe = () => {
     autoRotate: true,
     autoRotateSpeed: 0.5,
   };
-  const colors = ["#06b6d4", "#3b82f6", "#6366f1"];
+  const colors = [
+    getThemeColor("--globe-arc-one", fallbackColor("#06b6d4", "#D9822B")),
+    getThemeColor("--globe-arc-two", fallbackColor("#3b82f6", "#2F5BFF")),
+    getThemeColor("--globe-arc-three", fallbackColor("#6366f1", "#1E9E6A")),
+  ];
   const sampleArcs = [
     {
       order: 1,
@@ -423,7 +438,7 @@ const GridGlobe = () => {
             don&apos;t forget to share it.
           </p>
         </motion.div> */}
-        <div className="absolute w-full bottom-0 inset-x-0 h-40 bg-gradient-to-b pointer-events-none select-none from-transparent dark:to-black to-white z-40" />
+        <div className="absolute w-full bottom-0 inset-x-0 h-40 bg-gradient-to-b pointer-events-none select-none from-transparent to-[var(--bg)] z-40" />
         {/* remove -bottom-20 */}
         <div className="absolute w-full h-72 md:h-full z-10">
           <World data={sampleArcs} globeConfig={globeConfig} />

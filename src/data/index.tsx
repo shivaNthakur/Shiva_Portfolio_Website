@@ -10,10 +10,10 @@ export const gridItems = [
     title:
       "I build projects end to end, from data and models to APIs and dashboards",
     description: "",
-    className: "md:col-span-2 lg:min-h-[60vh]",
+    className: "md:col-span-2 min-h-[26rem] sm:min-h-[28rem] md:min-h-[30rem] lg:min-h-[60vh]",
     imgClassName: "w-full h-full",
     titleClassName: "justify-end",
-    img: "/cogniguard-card.svg",
+    img: "/cogniguard-card@2x.png",
     spareImg: "",
   },
   {
@@ -34,7 +34,7 @@ export const gridItems = [
     imgClassName: "",
     titleClassName: "justify-start",
     img: "/grid.svg",
-    spareImg: "/b4.svg",
+    spareImg: "",
   },
 
   {
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     id: 1,
     title: "CogniGuard",
     des: "Zero Trust behavioral authentication API for banks. Returns allow / step-up / block decisions with a trust score and reasons, using 5 ML/DL models. Includes a JavaScript SDK, an analyst console and a demo bank app (CogniBank). I built the backend.",
-    img: "/cogniguard-card.svg",
+    img: "/cogniguard-card@2x.png",
     techStack: [
       { name: "FastAPI" },
       { name: "Redis Streams" },
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     title: "Multimodal RAG Assistant",
     status: "In progress",
     des: "Document assistant that answers questions over PDF, PPTX, DOCX and TXT files, including charts and tables, with citations. In progress.",
-    img: "/rag-card.svg",
+    img: "/rag-card@2x.png",
     techStack: [
       { name: "Python" },
       { name: "LangChain" },

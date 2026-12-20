@@ -3,14 +3,14 @@ import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 
 export const BackgroundGradientAnimation = ({
-  gradientBackgroundStart = "rgb(108, 0, 162)",
-  gradientBackgroundEnd = "rgb(0, 17, 82)",
-  firstColor = "18, 113, 255",
-  secondColor = "221, 74, 255",
-  thirdColor = "100, 220, 255",
-  fourthColor = "200, 50, 50",
-  fifthColor = "180, 180, 50",
-  pointerColor = "140, 100, 255",
+  gradientBackgroundStart = "var(--gradient-glow-start)",
+  gradientBackgroundEnd = "var(--gradient-glow-end)",
+  firstColor = "var(--rgb-gradient-one)",
+  secondColor = "var(--rgb-gradient-two)",
+  thirdColor = "var(--rgb-gradient-three)",
+  fourthColor = "var(--rgb-gradient-four)",
+  fifthColor = "var(--rgb-gradient-five)",
+  pointerColor = "var(--rgb-gradient-pointer)",
   size = "80%",
   blendingValue = "hard-light",
   children,
@@ -35,8 +35,7 @@ export const BackgroundGradientAnimation = ({
 }) => {
   const interactiveRef = useRef<HTMLDivElement>(null);
 
-  const [curX, setCurX] = useState(0);
-  const [curY, setCurY] = useState(0);
+  const currentPosition = useRef({ x: 0, y: 0 });
   const [tgX, setTgX] = useState(0);
   const [tgY, setTgY] = useState(0);
   useEffect(() => {
@@ -56,18 +55,31 @@ export const BackgroundGradientAnimation = ({
     document.body.style.setProperty("--pointer-color", pointerColor);
     document.body.style.setProperty("--size", size);
     document.body.style.setProperty("--blending-value", blendingValue);
-  }, []);
+  }, [
+    blendingValue,
+    fifthColor,
+    firstColor,
+    fourthColor,
+    gradientBackgroundEnd,
+    gradientBackgroundStart,
+    pointerColor,
+    secondColor,
+    size,
+    thirdColor,
+  ]);
 
   useEffect(() => {
     function move() {
       if (!interactiveRef.current) {
         return;
       }
-      setCurX(curX + (tgX - curX) / 20);
-      setCurY(curY + (tgY - curY) / 20);
+      const { x, y } = currentPosition.current;
+      const nextX = x + (tgX - x) / 20;
+      const nextY = y + (tgY - y) / 20;
+      currentPosition.current = { x: nextX, y: nextY };
       interactiveRef.current.style.transform = `translate(${Math.round(
-        curX
-      )}px, ${Math.round(curY)}px)`;
+        x
+      )}px, ${Math.round(y)}px)`;
     }
 
     move();

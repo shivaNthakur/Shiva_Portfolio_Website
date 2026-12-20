@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { motion, stagger, useAnimate } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -13,9 +13,8 @@ export const TextGenerateEffect = ({
   purpleFromIndex?: number;
 }) => {
   const [scope, animate] = useAnimate();
-  const wordsArray = words.split(" ");
+  const wordsArray = useMemo(() => words.split(" "), [words]);
   useEffect(() => {
-    console.log(wordsArray);
     animate(
       "span",
       {
@@ -26,7 +25,7 @@ export const TextGenerateEffect = ({
         delay: stagger(0.2),
       }
     );
-  }, [scope.current]);
+  }, [animate, wordsArray]);
 
   const renderWords = () => {
     return (
@@ -35,7 +34,7 @@ export const TextGenerateEffect = ({
           return (
             <motion.span
               key={word + idx}
-              className={` ${idx >= purpleFromIndex ? "text-purple" : "dark:text-white text-black"
+              className={` ${idx >= purpleFromIndex ? "text-purple" : "text-[var(--ink)]"
                 } opacity-0`}
             >
               {word}{" "}
@@ -51,7 +50,7 @@ export const TextGenerateEffect = ({
       {/* mt-4 to my-4 */}
       <div className="my-4">
         {/* remove  text-2xl from the original */}
-        <div className=" dark:text-white text-black leading-snug tracking-wide">
+        <div className="text-[var(--ink)] leading-snug tracking-wide">
           {renderWords()}
         </div>
       </div>

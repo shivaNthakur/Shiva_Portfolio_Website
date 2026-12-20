@@ -17,26 +17,28 @@ function Hero() {
       <div>
         <Spotlight
           className="-top-40 -left-10 md:-left-32 md:-top-20 h-screen"
-          fill="white"
+          fill="var(--spotlight-white)"
         />
         <Spotlight
           className="h-[80vh] w-[50vw] top-10 left-full"
-          fill="purple"
+          fill="var(--spotlight-purple)"
         />
-        <Spotlight className="left-80 top-28 h-[80vh] w-[50vw]" fill="blue" />
+        <Spotlight
+          className="left-80 top-28 h-[80vh] w-[50vw]"
+          fill="var(--spotlight-blue)"
+        />
       </div>
 
-        <div className="absolute top-0 left-0 flex h-screen w-full items-center justify-center bg-white dark:bg-black-100">
+        <div className="absolute top-0 left-0 flex h-screen w-full items-center justify-center bg-[var(--bg)]">
       <div
         className={cn(
           "absolute inset-0",
           "[background-size:40px_40px]",
-          "[background-image:linear-gradient(to right,#e4e4e7 1px,transparent 1px),linear-gradient(to bottom,#e4e4e7 1px,transparent 1px)]",
-          "dark:[background-image:linear-gradient(to right,rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(to bottom,#262626 1px,transparent 1px)]",
+          "[background-image:linear-gradient(to_right,var(--grid-line-horizontal)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line-vertical)_1px,transparent_1px)]",
         )}
       />
       {/* Radial gradient for the container to give a faded look */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] dark:bg-black-100"/>
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[var(--bg)] [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"/>
 
       
     </div>

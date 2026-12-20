@@ -1,16 +1,34 @@
 'use client';
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTheme } from "next-themes";
 
 import { CanvasRevealEffect } from "./ui/canvas-reveal-effect";
 
+const readRgbToken = (token: string, fallback: number[]) => {
+  if (typeof document === "undefined") return fallback;
+
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue(token)
+    .trim();
+  const colors = value.split(",").map(Number);
+  return colors.length === 3 && colors.every(Number.isFinite) ? colors : fallback;
+};
+
 function Approach () {
+  useTheme();
+  const phaseOneColor = readRgbToken("--phase-one-dot", [0, 255, 255]);
+  const phaseTwoColors = [
+    readRgbToken("--phase-two-dot-one", [255, 166, 158]),
+    readRgbToken("--phase-two-dot-two", [221, 255, 247]),
+  ];
+  const phaseThreeColor = readRgbToken("--phase-three-dot", [125, 211, 252]);
+
   return (
     <section className="w-full py-20">
       <h1 className="font-bold text-4xl md:text-5xl text-center">
         How I <span className="text-purple">build</span>
       </h1>
-      {/* remove bg-white dark:bg-black */}
       <div className="my-20 flex flex-col lg:flex-row items-center justify-center w-full gap-4">
         {/* add des prop */}
         <Card
@@ -22,6 +40,7 @@ function Approach () {
             animationSpeed={5.1}
             // add these classed for the border rounded overflowing -> rounded-3xl overflow-hidden
             containerClassName="bg-emerald-900 rounded-3xl overflow-hidden"
+            colors={[phaseOneColor]}
           />
         </Card>
         <Card
@@ -33,11 +52,7 @@ function Approach () {
             animationSpeed={3}
             // change bg-black to bg-pink-900
             containerClassName="bg-pink-900 rounded-3xl overflow-hidden"
-            colors={[
-              // change the colors of the
-              [255, 166, 158],
-              [221, 255, 247],
-            ]}
+            colors={phaseTwoColors}
             dotSize={2}
           />
           {/* Radial gradient for the cute fade */}
@@ -52,7 +67,7 @@ function Approach () {
           <CanvasRevealEffect
             animationSpeed={3}
             containerClassName="bg-sky-600 rounded-3xl overflow-hidden"
-            colors={[[125, 211, 252]]}
+            colors={[phaseThreeColor]}
           />
         </Card>
       </div>
@@ -80,21 +95,17 @@ const Card = ({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       // change h-[30rem] to h-[35rem], add rounded-3xl
-      className="border border-black/[0.2] group/canvas-card flex items-center justify-center
-       dark:border-white/[0.2]  max-w-sm w-full mx-auto p-4 relative lg:h-[35rem] rounded-3xl "
+      className="border border-[var(--line-strong)] group/canvas-card flex items-center justify-center
+       max-w-sm w-full mx-auto p-4 relative lg:h-[35rem] rounded-3xl "
       style={{
-        //   add these two
-        //   you can generate the color from here https://cssgradient.io/
-        background: "rgb(4,7,29)",
-        backgroundColor:
-          "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
+        background: "var(--surface)",
       }}
     >
       {/* change to h-10 w-10 , add opacity-30  */}
-      <Icon className="absolute h-10 w-10 -top-3 -left-3 dark:text-white text-black opacity-30" />
-      <Icon className="absolute h-10 w-10 -bottom-3 -left-3 dark:text-white text-black opacity-30" />
-      <Icon className="absolute h-10 w-10 -top-3 -right-3 dark:text-white text-black opacity-30" />
-      <Icon className="absolute h-10 w-10 -bottom-3 -right-3 dark:text-white text-black opacity-30" />
+      <Icon className="absolute h-10 w-10 -top-3 -left-3 text-[var(--ink)] opacity-30" />
+      <Icon className="absolute h-10 w-10 -bottom-3 -left-3 text-[var(--ink)] opacity-30" />
+      <Icon className="absolute h-10 w-10 -top-3 -right-3 text-[var(--ink)] opacity-30" />
+      <Icon className="absolute h-10 w-10 -bottom-3 -right-3 text-[var(--ink)] opacity-30" />
 
       <AnimatePresence>
         {hovered && (
@@ -119,8 +130,8 @@ const Card = ({
         </div>
         <h2
           // change text-3xl, add text-center
-          className="dark:text-white text-center text-3xl opacity-0 group-hover/canvas-card:opacity-100
-         relative z-10 text-black mt-4  font-bold group-hover/canvas-card:text-white 
+          className="text-[var(--ink)] text-center text-3xl opacity-0 group-hover/canvas-card:opacity-100
+         relative z-10 mt-4 font-bold
          group-hover/canvas-card:-translate-y-2 transition duration-200"
         >
           {title}
@@ -128,9 +139,8 @@ const Card = ({
         {/* add this one for the description */}
         <p
           className="text-sm opacity-0 group-hover/canvas-card:opacity-100
-         relative z-10 mt-4 group-hover/canvas-card:text-white text-center
+         relative z-10 mt-4 text-center text-[var(--blue-muted)]
          group-hover/canvas-card:-translate-y-2 transition duration-200"
-          style={{ color: "#E4ECFF" }}
         >
           {des}
         </p>
@@ -148,8 +158,7 @@ const AceternityIcon = ({ order }: { order: string }) => {
       {/* remove text-sm font-medium h-12 , add font-bold text-2xl */}
       <button className="relative inline-flex overflow-hidden rounded-full p-[1px] ">
         <span
-          className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite]
-         bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"
+          className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[var(--accent-ring)]"
         />
         <span
           className="inline-flex h-full w-full cursor-pointer items-center 
@@ -180,7 +189,10 @@ const AceternityIcon = ({ order }: { order: string }) => {
   );
 };
 
-export const Icon = ({ className, ...rest }: any) => {
+export const Icon = ({
+  className,
+  ...rest
+}: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

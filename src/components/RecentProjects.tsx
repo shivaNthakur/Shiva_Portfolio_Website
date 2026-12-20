@@ -26,7 +26,7 @@ const RecentProjects = () => {
               <div className="relative flex w-full items-center justify-center overflow-hidden h-[20vh] lg:h-[30vh] mb-10">
                 <div
                   className="absolute inset-0 overflow-hidden lg:rounded-3xl"
-                  style={{ backgroundColor: "#13162D" }}
+                  style={{ backgroundColor: "var(--surface-panel)" }}
                 >
                   <Image
                     src="/bg.png"
@@ -61,7 +61,7 @@ const RecentProjects = () => {
               <p
                 className="lg:text-base lg:font-normal font-light text-sm line-clamp-2"
                 style={{
-                  color: "#BEC1DD",
+                  color: "var(--ink-muted)",
                   margin: "1vh 0",
                 }}
               >
@@ -100,7 +100,7 @@ const RecentProjects = () => {
                 <div className="mt-4 flex items-center justify-end">
                   <p className="flex items-center text-sm text-purple">
                     View on GitHub
-                    <FaLocationArrow className="ms-3" color="#CBACF9" />
+                    <FaLocationArrow className="ms-3 text-[var(--accent)]" />
                   </p>
                 </div>
               )}
