@@ -39,10 +39,10 @@ function Approach () {
       viewport={{ once: true, amount: 0.1 }}
       variants={shouldReduceMotion ? undefined : revealItemVariants}
     >
-      <p className="figure-label">FIG. 03 — HOW I BUILD</p>
-      <h1 className="font-bold text-4xl md:text-5xl text-center">
+      <p className="figure-label">FIG. 04 — HOW I BUILD</p>
+      <h2 className="font-bold text-4xl md:text-5xl text-center">
         How I <span className="text-purple">build</span>
-      </h1>
+      </h2>
       <motion.div
         className="my-20 flex w-full flex-col items-center justify-center gap-4 lg:flex-row"
         initial={shouldReduceMotion ? false : "hidden"}
@@ -142,13 +142,13 @@ const Card = ({
         >
           {icon}
         </div>
-        <h2
+        <h3
           className="approach-title text-[var(--ink)] text-center text-3xl opacity-0 group-hover/canvas-card:opacity-100 group-focus-within/canvas-card:opacity-100
          relative z-10 mt-4 font-bold
          group-hover/canvas-card:-translate-y-2 group-focus-within/canvas-card:-translate-y-2 transition duration-200"
         >
           {title}
-        </h2>
+        </h3>
         <p
           className="approach-description text-sm opacity-0 group-hover/canvas-card:opacity-100 group-focus-within/canvas-card:opacity-100
          relative z-10 mt-4 text-center text-[var(--blue-muted)]

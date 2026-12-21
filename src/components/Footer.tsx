@@ -23,10 +23,14 @@ function Footer ()  {
       viewport={{ once: true, amount: 0.1 }}
       variants={shouldReduceMotion ? undefined : revealItemVariants}
     >
-      <div className="dark-only-footer-grid w-full absolute left-0 -bottom-72 min-h-96">
+      <div
+        className="dark-only-footer-grid w-full absolute left-0 -bottom-72 min-h-96"
+        aria-hidden="true"
+      >
         <Image
           src="/footer-grid.svg"
           alt=""
+          aria-hidden="true"
           fill
           sizes="100vw"
           unoptimized
@@ -35,11 +39,11 @@ function Footer ()  {
       </div>
 
       <div className="footer-section flex flex-col items-center">
-        <p className="figure-label">FIG. 04 — CONTACT</p>
-        <h1 className="font-bold text-4xl md:text-5xl text-center lg:max-w-[45vw]">
+        <p className="figure-label">FIG. 05 — CONTACT</p>
+        <h2 className="font-bold text-4xl md:text-5xl text-center lg:max-w-[45vw]">
           Let&apos;s build <span className="text-purple">something</span>{" "}
           together
-        </h1>
+        </h2>
         <p className="text-white-200 md:mt-10 my-5 text-center">
           I&apos;m open to internships and AI/ML roles. Reach out and let&apos;s
           talk.
@@ -75,6 +79,7 @@ function Footer ()  {
                   <Image
                     src={info.img}
                     alt=""
+                    aria-hidden="true"
                     width={20}
                     height={20}
                     unoptimized

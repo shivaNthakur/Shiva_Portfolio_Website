@@ -28,9 +28,9 @@ const RecentProjects = () => {
       variants={shouldReduceMotion ? undefined : revealItemVariants}
     >
       <p className="figure-label">FIG. 01 — PROJECTS</p>
-      <h1 className="font-bold text-4xl md:text-5xl text-center">
+      <h2 className="font-bold text-4xl md:text-5xl text-center">
         My <span className="text-purple">projects</span>
-      </h1>
+      </h2>
       {activeTechnology && (
         <div
           className="project-filter-status relative z-[100] mx-auto mt-5 flex w-fit max-w-full flex-wrap items-center justify-center gap-3 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--ink-muted)]"
@@ -63,6 +63,7 @@ const RecentProjects = () => {
             <PinContainer
               title={item.title}
               href={item.link}
+              ariaLabel={item.link ? `View ${item.title} on GitHub` : undefined}
               containerClassName={`project-card-shell h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] ${
                 activeTechnology
                   ? projectMatchesTechnology(
@@ -91,9 +92,9 @@ const RecentProjects = () => {
                 </div>
 
                 <div className="flex items-start gap-2">
-                  <h2 className="min-w-0 line-clamp-2 text-base font-bold md:text-xl lg:text-2xl">
+                  <h3 className="min-w-0 line-clamp-2 text-base font-bold md:text-xl lg:text-2xl">
                     {item.title}
-                  </h2>
+                  </h3>
                   {item.status && (
                     <span className="project-status shrink-0 rounded-full border border-purple/40 px-2 py-1 text-[10px] text-purple">
                       {item.status}

@@ -111,6 +111,36 @@ export const techStackGroups = [
   },
 ];
 
+export const educationAndActivities = {
+  heading: "Education and activities",
+  headingAccent: "activities",
+  sectionId: "activities",
+  education: {
+    category: "Education",
+    title: "B.Tech, Electrical Engineering",
+    place: "Motilal Nehru National Institute of Technology Allahabad (MNNIT)",
+    period: "2024 to 2028",
+  },
+  robotics: {
+    category: "Robotics Club",
+    title: "Tech Team Member",
+    place: "MNNIT Robotics Club",
+    shortText: "Part of the technical team of the club.",
+    detail: "Worked on a 10-DOF bipedal humanoid robot.",
+  },
+  mentoring: {
+    category: "Mentoring",
+    title: "Summer Project Mentor",
+    place: "MNNIT Robotics Club",
+    shortText: "Currently mentoring three summer projects:",
+    projects: [
+      { name: "Autonomous Robotic Arm", icon: "cog", description: "" },
+      { name: "Bipedal Humanoid Robot", icon: "bot", description: "" },
+      { name: "Ball BOT", icon: "circle", description: "" },
+    ],
+  },
+} as const;
+
 type ProjectTechnology = {
   name: string;
   icon?: string;

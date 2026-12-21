@@ -89,9 +89,9 @@ function Hero() {
       </svg>
       <div className="relative z-10 max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
         
-        <h2 className="hero-kicker uppercase tracking-widest text-xs text-center text-blue-100 max-w-[20rem]">
+        <p className="hero-kicker uppercase tracking-widest text-xs text-center text-blue-100 max-w-[20rem]">
           AI / ML · BACKEND · ROBOTICS
-        </h2>
+        </p>
         
         <TextGenerateEffect
           className="text-center text-[40px] md:text-5xl lg:text-6xl"

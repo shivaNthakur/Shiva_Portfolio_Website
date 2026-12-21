@@ -36,7 +36,7 @@ export const TextGenerateEffect = ({
 
   const renderWords = () => {
     return (
-      <motion.div ref={scope}>
+      <motion.span ref={scope} className="block">
         {wordsArray.map((word, idx) => {
           return (
             <motion.span
@@ -48,17 +48,18 @@ export const TextGenerateEffect = ({
             </motion.span>
           );
         })}
-      </motion.div>
+      </motion.span>
     );
   };
 
   return (
-    <div className={cn("font-bold", className)}>
-      <div className="my-4">
-        <div className="text-[var(--ink)] leading-snug tracking-wide">
-          {renderWords()}
-        </div>
-      </div>
-    </div>
+    <h1
+      className={cn(
+        "my-4 font-bold leading-snug tracking-wide text-[var(--ink)]",
+        className,
+      )}
+    >
+      {renderWords()}
+    </h1>
   );
 };

@@ -5,7 +5,10 @@ import { BentoGrid, BentoGridItem } from "./ui/bento-grid";
 function Grid() {
   return (
     <>
-      <section id="about">
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading" className="sr-only">
+          About
+        </h2>
         <BentoGrid className="md:grid-cols-2 lg:grid-cols-3">
           {gridItems.map((item) => (
             <BentoGridItem

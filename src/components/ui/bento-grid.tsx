@@ -123,6 +123,7 @@ export const BentoGridItem = ({
               <Image
                 src={img}
                 alt=""
+                aria-hidden="true"
                 fill
                 sizes="100vw"
                 unoptimized
@@ -133,6 +134,7 @@ export const BentoGridItem = ({
         <div
           className={`absolute right-0 -bottom-5 ${id === 5 && "w-full opacity-80"
             } `}
+          aria-hidden="true"
         >
           {spareImg && (
             <Image
@@ -166,12 +168,12 @@ export const BentoGridItem = ({
               {description}
             </div>
           )}
-          <div className={cn(
+          <h3 className={cn(
             "font-sans text-lg lg:text-3xl max-w-96 font-bold z-10",
             isCogniGuardCard && "max-w-full",
           )}>
             {title}
-          </div>
+          </h3>
 
           {id === 6 && (
             <div className="mt-5 relative">

@@ -9,12 +9,14 @@ export const PinContainer = ({
   children,
   title,
   href,
+  ariaLabel,
   className,
   containerClassName,
 }: {
   children: React.ReactNode;
   title?: string;
   href?: string;
+  ariaLabel?: string;
   className?: string;
   containerClassName?: string;
 }) => {
@@ -112,6 +114,7 @@ export const PinContainer = ({
       onFocus={onMouseEnter}
       onBlur={onBlur}
       href={href}
+      aria-label={ariaLabel}
       target="_blank"
       rel="noopener noreferrer"
     >
