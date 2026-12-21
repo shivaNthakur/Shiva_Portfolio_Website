@@ -33,7 +33,7 @@ export const gridItems = [
     className: "md:col-span-1",
     imgClassName: "",
     titleClassName: "justify-start",
-    img: "/grid.svg",
+    img: "",
     spareImg: "",
   },
 
@@ -66,7 +66,15 @@ export const techStackGroups = [
   },
   {
     title: "Backend and databases",
-    items: ["FastAPI", "Node.js", "PostgreSQL", "MongoDB", "Redis", "Docker"],
+    items: [
+      "FastAPI",
+      "Node.js",
+      "REST API",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "Docker",
+    ],
   },
   {
     title: "Frontend",
@@ -74,7 +82,14 @@ export const techStackGroups = [
   },
   {
     title: "AI / ML",
-    items: ["Machine Learning", "Deep Learning", "NLP", "scikit-learn", "PyTorch"],
+    items: [
+      "Machine Learning",
+      "Deep Learning",
+      "NLP",
+      "scikit-learn",
+      "PyTorch",
+      "TensorFlow",
+    ],
   },
   {
     title: "GenAI and agents",
@@ -92,7 +107,7 @@ export const techStackGroups = [
   },
   {
     title: "Tools",
-    items: ["Git", "GitHub"],
+    items: ["Git", "GitHub", "VS Code"],
   },
 ];
 
@@ -142,6 +157,7 @@ export const projects: Project[] = [
       { name: "Socket.IO" },
       { name: "Python" },
       { name: "FastAPI" },
+      { name: "REST API" },
     ],
     link: "https://github.com/shivaNthakur/microsoc-command-centre",
   },

@@ -1,15 +1,47 @@
 'use client'
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { Spotlight } from './ui/Spotlight';
+import { usePrefersReducedMotion } from "./ui/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 import { TextGenerateEffect } from "./ui/text-generate-effect";
 import MagicButton from './ui/MagicButton';
 import { FaLocationArrow } from 'react-icons/fa';
+import { projects, techStackGroups } from "@/data";
 
+const rotatingPhrases = ["LLM applications", "agentic AI", "backend systems"];
 
 function Hero() {
+  const shouldReduceMotion = usePrefersReducedMotion();
+  const [activePhrase, setActivePhrase] = useState(0);
+  const phraseContainerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    const intervalId = window.setInterval(() => {
+      if (!phraseContainerRef.current?.matches(":hover")) {
+        setActivePhrase((current) => (current + 1) % rotatingPhrases.length);
+      }
+    }, 2500);
+
+    return () => window.clearInterval(intervalId);
+  }, [shouldReduceMotion]);
+
   return (
-    <div className='pb-20 pt-36'>
+    <motion.section
+      className='pb-20 pt-36'
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      variants={{
+        hidden: { opacity: 0, y: 14 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: shouldReduceMotion ? 0 : 0.4, ease: "easeOut" },
+        },
+      }}
+    >
  {/**
        *  UI: Spotlights
        *  Link: https://ui.aceternity.com/components/spotlight
@@ -71,25 +103,125 @@ function Hero() {
           purpleFromIndex={7}
         />
 
-        <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl">
-          Hi! I&apos;m Shiva Jadaun, a B.Tech Electrical Engineering student at
-          MNNIT Allahabad, working on LLM applications, agentic AI and backend
-          systems.
-        </p>
+        <div
+          ref={phraseContainerRef}
+          className="hero-rotating-copy my-2 flex min-h-20 w-full items-center justify-center md:min-h-16"
+        >
+          <p className="m-0 text-center text-sm md:text-lg md:tracking-wider lg:text-2xl">
+            Hi! I&apos;m Shiva Jadaun, a B.Tech Electrical Engineering student at
+            MNNIT Allahabad, working on{" "}
+            <span className="relative inline-block font-semibold text-purple">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={rotatingPhrases[activePhrase]}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
+                  className="inline-block"
+                >
+                  {rotatingPhrases[activePhrase]}
+                </motion.span>
+              </AnimatePresence>
+            </span>.
+          </p>
+        </div>
 
-        <a href="#projects">
-          <MagicButton 
-            title="Show My Work"
-            icon={<FaLocationArrow />}
-            position="right"
-          />
-        </a>
+        <MagicButton
+          title="Show My Work"
+          icon={<FaLocationArrow />}
+          position="right"
+          handleClick={() =>
+            document
+              .getElementById("projects")
+              ?.scrollIntoView({ behavior: shouldReduceMotion ? "auto" : "smooth" })
+          }
+        />
 
       </div>
     </div>
 
-    </div>
+      <HeroStats />
+    </motion.section>
   )
+}
+
+function HeroStats() {
+  const technologiesCount = techStackGroups.reduce(
+    (count, group) => count + group.items.length,
+    0,
+  );
+  const stats = [
+    { label: "Projects", value: projects.length },
+    { label: "Technologies", value: technologiesCount },
+  ];
+  const shouldReduceMotion = usePrefersReducedMotion();
+
+  return (
+    <motion.div
+      className="hero-stats mx-auto mt-8 flex w-fit items-center divide-x divide-[var(--line)] rounded-xl border border-[var(--line)] bg-[var(--surface)]/80 px-2 py-3 shadow-sm backdrop-blur-sm"
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.6 }}
+      variants={{
+        hidden: { opacity: 0, y: 12 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: shouldReduceMotion ? 0 : 0.35 },
+        },
+      }}
+    >
+      {stats.map((stat) => (
+        <div
+          key={stat.label}
+          className="flex min-w-28 flex-col items-center px-5 sm:min-w-36"
+        >
+          <CountUp value={stat.value} />
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ink-muted)] sm:text-xs">
+            {stat.label}
+          </span>
+        </div>
+      ))}
+    </motion.div>
+  );
+}
+
+function CountUp({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.8 });
+  const shouldReduceMotion = usePrefersReducedMotion();
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return;
+    if (shouldReduceMotion) {
+      setCount(value);
+      return;
+    }
+
+    const duration = 800;
+    const startTime = performance.now();
+    let frameId = 0;
+
+    const updateCount = (time: number) => {
+      const progress = Math.min((time - startTime) / duration, 1);
+      setCount(Math.round(value * progress));
+      if (progress < 1) frameId = window.requestAnimationFrame(updateCount);
+    };
+
+    frameId = window.requestAnimationFrame(updateCount);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [isInView, shouldReduceMotion, value]);
+
+  return (
+    <span
+      ref={ref}
+      className="font-mono text-xl font-semibold text-[var(--ink)] sm:text-2xl"
+    >
+      {count}
+    </span>
+  );
 }
 
 export default Hero

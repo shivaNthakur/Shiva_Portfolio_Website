@@ -1,19 +1,33 @@
 
 
+"use client";
+
 import Image from "next/image";
 import { FaEnvelope, FaLocationArrow } from "react-icons/fa6";
+import { motion } from "motion/react";
 
 import { contactEmail, socialMedia } from "@/data";
 import MagicButton from "./ui/MagicButton";
+import { revealItemVariants } from "./ui/scroll-reveal";
+import { usePrefersReducedMotion } from "./ui/use-prefers-reduced-motion";
 
 function Footer ()  {
+  const shouldReduceMotion = usePrefersReducedMotion();
+
   return (
-    <footer className="w-full pt-20 pb-10" id="contact">
+    <motion.footer
+      className="w-full scroll-section pt-20 pb-10"
+      id="contact"
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      variants={shouldReduceMotion ? undefined : revealItemVariants}
+    >
       {/* background grid */}
       <div className="dark-only-footer-grid w-full absolute left-0 -bottom-72 min-h-96">
         <Image
           src="/footer-grid.svg"
-          alt="grid"
+          alt=""
           fill
           sizes="100vw"
           unoptimized
@@ -32,13 +46,12 @@ function Footer ()  {
           talk.
         </p>
         {contactEmail.trim() && (
-          <a href={`mailto:${contactEmail}`}>
-            <MagicButton
-              title="Let's get in touch"
-              icon={<FaLocationArrow />}
-              position="right"
-            />
-          </a>
+          <MagicButton
+            href={`mailto:${contactEmail}`}
+            title="Let's get in touch"
+            icon={<FaLocationArrow />}
+            position="right"
+          />
         )}
       </div>
       <div className="flex mt-16 md:flex-row flex-col justify-between items-center">
@@ -66,6 +79,7 @@ function Footer ()  {
                     width={20}
                     height={20}
                     unoptimized
+                    className="h-5 w-5 object-contain"
                   />
                 ) : (
                   <FaEnvelope aria-hidden="true" size={20} />
@@ -74,7 +88,7 @@ function Footer ()  {
             ))}
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 };
 

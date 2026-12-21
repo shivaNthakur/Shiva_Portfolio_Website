@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo } from "react";
-import { motion, stagger, useAnimate } from "framer-motion";
+import { motion, stagger, useAnimate } from "motion/react";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 export const TextGenerateEffect = ({
   words,
@@ -14,7 +15,13 @@ export const TextGenerateEffect = ({
 }) => {
   const [scope, animate] = useAnimate();
   const wordsArray = useMemo(() => words.split(" "), [words]);
+  const shouldReduceMotion = usePrefersReducedMotion();
   useEffect(() => {
+    if (shouldReduceMotion) {
+      animate("span", { opacity: 1 }, { duration: 0 });
+      return;
+    }
+
     animate(
       "span",
       {
@@ -25,7 +32,7 @@ export const TextGenerateEffect = ({
         delay: stagger(0.2),
       }
     );
-  }, [animate, wordsArray]);
+  }, [animate, shouldReduceMotion, wordsArray]);
 
   const renderWords = () => {
     return (

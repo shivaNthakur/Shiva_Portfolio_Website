@@ -1,9 +1,15 @@
 'use client';
 import React from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { useTheme } from "next-themes";
+import dynamic from "next/dynamic";
+import { AnimatePresence, motion } from "motion/react";
 
-import { CanvasRevealEffect } from "./ui/canvas-reveal-effect";
+import { revealGroupVariants, revealItemVariants } from "./ui/scroll-reveal";
+import { usePrefersReducedMotion } from "./ui/use-prefers-reduced-motion";
+
+const CanvasRevealEffect = dynamic(
+  () => import("./ui/canvas-reveal-effect").then((module) => module.CanvasRevealEffect),
+  { ssr: false },
+);
 
 const readRgbToken = (token: string, fallback: number[]) => {
   if (typeof document === "undefined") return fallback;
@@ -16,7 +22,7 @@ const readRgbToken = (token: string, fallback: number[]) => {
 };
 
 function Approach () {
-  useTheme();
+  const shouldReduceMotion = usePrefersReducedMotion();
   const phaseOneColor = readRgbToken("--phase-one-dot", [0, 255, 255]);
   const phaseTwoColors = [
     readRgbToken("--phase-two-dot-one", [255, 166, 158]),
@@ -25,12 +31,25 @@ function Approach () {
   const phaseThreeColor = readRgbToken("--phase-three-dot", [125, 211, 252]);
 
   return (
-    <section className="w-full py-20" id="approach">
+    <motion.section
+      className="w-full scroll-section py-20"
+      id="approach"
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      variants={shouldReduceMotion ? undefined : revealItemVariants}
+    >
       <p className="figure-label">FIG. 03 — HOW I BUILD</p>
       <h1 className="font-bold text-4xl md:text-5xl text-center">
         How I <span className="text-purple">build</span>
       </h1>
-      <div className="my-20 flex flex-col lg:flex-row items-center justify-center w-full gap-4">
+      <motion.div
+        className="my-20 flex w-full flex-col items-center justify-center gap-4 lg:flex-row"
+        initial={shouldReduceMotion ? false : "hidden"}
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+        variants={shouldReduceMotion ? undefined : revealGroupVariants}
+      >
         {/* add des prop */}
         <Card
           title="Understand & design"
@@ -71,8 +90,8 @@ function Approach () {
             colors={[phaseThreeColor]}
           />
         </Card>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 };
 
@@ -91,12 +110,17 @@ const Card = ({
   des: string;
 }) => {
   const [hovered, setHovered] = React.useState(false);
+  const shouldReduceMotion = usePrefersReducedMotion();
   return (
-    <div
+    <motion.div
+      variants={shouldReduceMotion ? undefined : revealItemVariants}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      tabIndex={0}
+      role="group"
+      aria-label={title}
       // change h-[30rem] to h-[35rem], add rounded-3xl
-      className="light-card approach-card border border-[var(--line-strong)] group/canvas-card flex items-center justify-center
+      className="light-card approach-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] border border-[var(--line-strong)] group/canvas-card flex items-center justify-center
        max-w-sm w-full mx-auto p-4 relative lg:h-[35rem] rounded-3xl "
       style={{
         background: "var(--surface)",
@@ -109,7 +133,7 @@ const Card = ({
       <Icon className="approach-corner-mark absolute h-10 w-10 -bottom-3 -right-3 text-[var(--ink)] opacity-30" />
 
       <AnimatePresence>
-        {hovered && (
+        {hovered && !shouldReduceMotion && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -124,29 +148,29 @@ const Card = ({
         <div
           // add this for making it center
           // absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]
-          className="approach-phase text-center group-hover/canvas-card:-translate-y-4 absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]
+          className="approach-phase text-center group-hover/canvas-card:-translate-y-4 group-focus-within/canvas-card:-translate-y-4 absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]
         group-hover/canvas-card:opacity-0 transition duration-200 min-w-40 mx-auto flex items-center justify-center"
         >
           {icon}
         </div>
         <h2
           // change text-3xl, add text-center
-          className="approach-title text-[var(--ink)] text-center text-3xl opacity-0 group-hover/canvas-card:opacity-100
+          className="approach-title text-[var(--ink)] text-center text-3xl opacity-0 group-hover/canvas-card:opacity-100 group-focus-within/canvas-card:opacity-100
          relative z-10 mt-4 font-bold
-         group-hover/canvas-card:-translate-y-2 transition duration-200"
+         group-hover/canvas-card:-translate-y-2 group-focus-within/canvas-card:-translate-y-2 transition duration-200"
         >
           {title}
         </h2>
         {/* add this one for the description */}
         <p
-          className="approach-description text-sm opacity-0 group-hover/canvas-card:opacity-100
+          className="approach-description text-sm opacity-0 group-hover/canvas-card:opacity-100 group-focus-within/canvas-card:opacity-100
          relative z-10 mt-4 text-center text-[var(--blue-muted)]
-         group-hover/canvas-card:-translate-y-2 transition duration-200"
+         group-hover/canvas-card:-translate-y-2 group-focus-within/canvas-card:-translate-y-2 transition duration-200"
         >
           {des}
         </p>
       </div>
-    </div>
+    </motion.div>
   );
 };
 // add order prop for the Phase number change
@@ -157,7 +181,7 @@ const AceternityIcon = ({ order }: { order: string }) => {
       {/* change rounded-lg, text-purple px-5 py-2 */}
       {/* remove focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 cuz we don't need to focus */}
       {/* remove text-sm font-medium h-12 , add font-bold text-2xl */}
-      <button className="approach-phase-button relative inline-flex overflow-hidden rounded-full p-[1px] ">
+      <span className="approach-phase-button relative inline-flex overflow-hidden rounded-full p-[1px] ">
         <span
           className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[var(--accent-ring)]"
         />
@@ -167,7 +191,7 @@ const AceternityIcon = ({ order }: { order: string }) => {
         >
           {order}
         </span>
-      </button>
+      </span>
     </div>
     // remove the svg and add the button
     // <svg

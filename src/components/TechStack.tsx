@@ -1,26 +1,81 @@
 "use client";
 
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { motion } from "motion/react";
-import { techStackGroups } from "@/data";
+import TechStackList from "./TechStackList";
+import TechTree from "./TechTree";
+import { usePrefersReducedMotion } from "./ui/use-prefers-reduced-motion";
+
+type TechStackView = "tree" | "list";
+const viewStorageKey = "tech-stack-view";
+const mobileQuery = "(max-width: 639px)";
+
+const subscribeToViewport = (callback: () => void) => {
+  const mediaQuery = window.matchMedia(mobileQuery);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+};
+
+const getIsMobile = () => window.matchMedia(mobileQuery).matches;
+const getServerIsMobile = () => false;
 
 const sectionVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.1 },
+    transition: { staggerChildren: 0.06 },
   },
 };
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.35 },
-  },
+const staticSectionVariants = {
+  hidden: { opacity: 1 },
+  visible: { opacity: 1 },
 };
 
 const TechStack = () => {
+  const shouldReduceMotion = usePrefersReducedMotion();
+  const isMobile = useSyncExternalStore(
+    subscribeToViewport,
+    getIsMobile,
+    getServerIsMobile,
+  );
+  const [view, setView] = useState<TechStackView>("tree");
+  const hasSavedChoice = useRef(false);
+
+  useEffect(() => {
+    try {
+      const savedView = window.localStorage.getItem(viewStorageKey);
+      if (savedView === "tree" || savedView === "list") {
+        hasSavedChoice.current = true;
+        setView(savedView);
+      } else {
+        setView(getIsMobile() ? "list" : "tree");
+      }
+    } catch (error) {
+      console.warn("Unable to read the saved tech stack view.", error);
+      setView(getIsMobile() ? "list" : "tree");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!hasSavedChoice.current) setView(isMobile ? "list" : "tree");
+  }, [isMobile]);
+
+  const selectView = (nextView: TechStackView) => {
+    hasSavedChoice.current = true;
+    setView(nextView);
+    try {
+      window.localStorage.setItem(viewStorageKey, nextView);
+    } catch (error) {
+      console.warn("Unable to save the tech stack view.", error);
+    }
+  };
+
   return (
     <motion.section
       id="tech-stack"
@@ -28,44 +83,44 @@ const TechStack = () => {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.15 }}
-      variants={sectionVariants}
+      variants={shouldReduceMotion ? staticSectionVariants : sectionVariants}
     >
       <p className="figure-label">FIG. 02 — TECH STACK</p>
-      <h2 className="mb-10 text-center text-4xl font-bold md:text-5xl">
+      <h2 className="mb-6 text-center text-4xl font-bold md:mb-8 md:text-5xl">
         My tech <span className="text-purple">stack</span>
       </h2>
 
-      <motion.div
-        className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
-        variants={sectionVariants}
+      <div
+        className="mb-8 flex flex-wrap items-center justify-center gap-2"
+        role="group"
+        aria-label="Tech stack layout"
       >
-        {techStackGroups.map((group) => (
-          <motion.article
-            key={group.title}
-            variants={cardVariants}
-            className="light-card tech-stack-card h-full rounded-3xl border border-white/[.1] p-6 shadow-input transition-shadow hover:shadow-xl"
-            style={{
-              background: "var(--surface-gradient)",
-            }}
+        {(["tree", "list"] as const).map((option) => (
+          <button
+            type="button"
+            key={option}
+            aria-pressed={view === option}
+            onClick={() => selectView(option)}
+            className="rounded-full border px-4 py-2 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+            style={
+              view === option
+                ? {
+                    borderColor: "var(--accent)",
+                    backgroundColor: "var(--surface-2)",
+                    color: "var(--ink)",
+                  }
+                : {
+                    borderColor: "var(--line)",
+                    backgroundColor: "var(--surface)",
+                  }
+            }
           >
-            <h3 className="mb-5 text-lg font-semibold text-white md:text-xl">
-              {group.title}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <motion.span
-                  key={item}
-                  whileHover={{ y: -2, scale: 1.03 }}
-                  transition={{ duration: 0.15 }}
-                  className="tech-chip max-w-full whitespace-normal break-words rounded-full border border-purple/30 bg-[var(--surface-2)] px-3 py-1.5 text-sm leading-5 text-white-200"
-                >
-                  {item}
-                </motion.span>
-              ))}
-            </div>
-          </motion.article>
+            View as {option}
+          </button>
         ))}
-      </motion.div>
+      </div>
+
+      {view === "tree" ? <TechTree /> : <TechStackList />}
     </motion.section>
   );
 };

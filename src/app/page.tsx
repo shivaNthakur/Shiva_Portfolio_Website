@@ -5,6 +5,8 @@ import { FloatingNav } from "@/components/ui/floating-navbar";
 import { navItems } from "@/data";
 import Approach from "@/components/Approach";
 import Footer from "@/components/Footer";
+import { ProjectFilterProvider } from "@/components/ProjectFilterProvider";
+import ScrollControls from "@/components/ui/scroll-controls";
 
 
 export default function Home() {
@@ -13,11 +15,14 @@ export default function Home() {
       <div className="max-w-7xl w-full">
         <FloatingNav navItems={navItems} /> 
         <Hero />
-        <Grid />
-        <RecentProjects />
+        <ProjectFilterProvider>
+          <Grid />
+          <RecentProjects />
+        </ProjectFilterProvider>
         <Approach />
         <Footer />
       </div>
+      <ScrollControls />
     </main>
   );
 }

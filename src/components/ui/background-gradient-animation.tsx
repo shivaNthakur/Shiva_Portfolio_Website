@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 export const BackgroundGradientAnimation = ({
   gradientBackgroundStart = "var(--gradient-glow-start)",
@@ -33,6 +34,7 @@ export const BackgroundGradientAnimation = ({
   interactive?: boolean;
   containerClassName?: string;
 }) => {
+  const shouldReduceMotion = usePrefersReducedMotion();
   const interactiveRef = useRef<HTMLDivElement>(null);
 
   const currentPosition = useRef({ x: 0, y: 0 });
@@ -86,7 +88,7 @@ export const BackgroundGradientAnimation = ({
   }, [tgX, tgY]);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (interactiveRef.current) {
+    if (!shouldReduceMotion && interactiveRef.current) {
       const rect = interactiveRef.current.getBoundingClientRect();
       setTgX(event.clientX - rect.left);
       setTgY(event.clientY - rect.top);

@@ -2,17 +2,15 @@
 import Image from "next/image";
 import { useState } from "react";
 import { IoCopyOutline } from "react-icons/io5";
-
-// Also install this npm i --save-dev @types/react-lottie
- import Lottie from "react-lottie";
+import { motion } from "motion/react";
 
 import { cn } from "@/lib/utils";
-
+import { revealGroupVariants, revealItemVariants } from "./scroll-reveal";
 
 import { BackgroundGradientAnimation } from "./background-gradient-animation";
  import GridGlobe from "./GridGlobe";
-import animationData from "@/data/confetti.json";
 import MagicButton from "./MagicButton";
+import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 
 
@@ -23,8 +21,13 @@ export const BentoGrid = ({
   className?: string;
   children?: React.ReactNode;
 }) => {
+  const shouldReduceMotion = usePrefersReducedMotion();
   return (
-    <div
+    <motion.div
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      variants={shouldReduceMotion ? undefined : revealGroupVariants}
       className={cn(
         // change gap-4 to gap-8, change grid-cols-3 to grid-cols-5, remove md:auto-rows-[18rem], add responsive code
         "grid grid-cols-1 md:grid-cols-6 lg:grid-cols-5 md:grid-row-7 gap-4 lg:gap-8 mx-auto",
@@ -32,7 +35,7 @@ export const BentoGrid = ({
       )}
     >
       {children}
-    </div>
+    </motion.div>
   );
 };
 
@@ -57,16 +60,8 @@ export const BentoGridItem = ({
   spareImg?: string;
 }) => {
   const [copied, setCopied] = useState(false);
+  const shouldReduceMotion = usePrefersReducedMotion();
   const isCogniGuardCard = id === 1;
-
-  const defaultOptions = {
-    loop: copied,
-    autoplay: copied,
-    animationData: animationData,
-    rendererSettings: {
-      preserveAspectRatio: "xMidYMid slice",
-    },
-  };
 
   const handleCopy = () => {
     const text = "shjadoniva@gmail.com";
@@ -75,7 +70,8 @@ export const BentoGridItem = ({
   };
 
   return (
-    <div
+    <motion.div
+      variants={shouldReduceMotion ? undefined : revealItemVariants}
       className={cn(
         // remove p-4 rounded-3xl dark:bg-black dark:border-white/[0.2] bg-white  border border-transparent, add border border-white/[0.1] overflow-hidden relative
         "light-card bento-card row-span-1 relative overflow-hidden rounded-3xl border border-white/[0.1] group/bento hover:shadow-xl transition duration-200 shadow-input dark:shadow-none justify-between flex flex-col space-y-4",
@@ -113,7 +109,7 @@ export const BentoGridItem = ({
             <div className="absolute h-full w-full">
               <Image
                 src={img}
-                alt={img}
+                alt=""
                 fill
                 sizes="100vw"
                 unoptimized
@@ -143,6 +139,8 @@ export const BentoGridItem = ({
           </BackgroundGradientAnimation>
         )}
 
+        {id === 2 && <GridGlobe />}
+
         <div
           className={cn(
             titleClassName,
@@ -166,23 +164,12 @@ export const BentoGridItem = ({
             {title}
           </div>
 
-          {/* for the github 3d globe */}
-          {id === 2 && <GridGlobe />}
-
           {id === 6 && (
             <div className="mt-5 relative">
               {/* button border magic from tailwind css buttons  */}
               {/* add rounded-md h-8 md:h-8, remove rounded-full */}
               {/* remove focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 */}
               {/* add handleCopy() for the copy the text */}
-              <div
-                className={`absolute -bottom-5 right-0 ${copied ? "block" : "block"
-                  }`}
-              >
-                {/* <img src="/confetti.gif" alt="confetti" /> */}
-                <Lottie options={defaultOptions} height={200} width={400} />
-              </div>
-
               <MagicButton
                 title={copied ? "Email is Copied!" : "Copy my email address"}
                 icon={<IoCopyOutline />}
@@ -195,6 +182,6 @@ export const BentoGridItem = ({
           )}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

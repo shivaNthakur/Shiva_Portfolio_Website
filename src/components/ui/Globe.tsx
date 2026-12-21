@@ -182,7 +182,9 @@ export function Globe({ globeConfig, data }: WorldProps) {
       .arcDashLength(defaultProps.arcLength)
       .arcDashInitialGap((e) => (e as { order: number }).order * 1)
       .arcDashGap(15)
-      .arcDashAnimateTime(() => defaultProps.arcTime);
+      .arcDashAnimateTime(() =>
+        defaultProps.autoRotate === false ? 0 : defaultProps.arcTime,
+      );
 
     globeRef.current
       .pointsData(filteredPoints)
@@ -211,11 +213,19 @@ export function Globe({ globeConfig, data }: WorldProps) {
     defaultProps.arcTime,
     defaultProps.rings,
     defaultProps.maxRings,
+    defaultProps.autoRotate,
   ]);
 
   // Handle rings animation with cleanup
   useEffect(() => {
-    if (!globeRef.current || !isInitialized || !data) return;
+    if (
+      !globeRef.current ||
+      !isInitialized ||
+      !data ||
+      defaultProps.autoRotate === false
+    ) {
+      return;
+    }
 
     const interval = setInterval(() => {
       if (!globeRef.current) return;
@@ -240,7 +250,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
     return () => {
       clearInterval(interval);
     };
-  }, [isInitialized, data]);
+  }, [defaultProps.autoRotate, isInitialized, data]);
 
   return <group ref={groupRef} />;
 }
@@ -284,8 +294,8 @@ export function World(props: WorldProps) {
         enableZoom={false}
         minDistance={cameraZ}
         maxDistance={cameraZ}
-        autoRotateSpeed={1}
-        autoRotate={true}
+        autoRotateSpeed={globeConfig.autoRotateSpeed ?? 1}
+        autoRotate={globeConfig.autoRotate ?? true}
         minPolarAngle={Math.PI / 3.5}
         maxPolarAngle={Math.PI - Math.PI / 3}
       />
