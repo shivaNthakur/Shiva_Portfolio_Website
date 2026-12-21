@@ -89,7 +89,7 @@ export const FloatingNav = ({
               }
               transition={{ duration: 1.5, repeat: Infinity }}
             />
-            <span>Open to [internships / AI-ML roles]</span>
+            <span>Open to internships and AI/ML opportunities</span>
           </div>
           <span
             className="nav-clock whitespace-nowrap font-mono text-xs text-[var(--ink-muted)]"

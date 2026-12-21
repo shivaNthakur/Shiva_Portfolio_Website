@@ -50,7 +50,6 @@ function Approach () {
         viewport={{ once: true, amount: 0.1 }}
         variants={shouldReduceMotion ? undefined : revealGroupVariants}
       >
-        {/* add des prop */}
         <Card
           title="Understand & design"
           icon={<AceternityIcon order="Phase 1" />}
@@ -58,7 +57,6 @@ function Approach () {
         >
           <CanvasRevealEffect
             animationSpeed={5.1}
-            // add these classed for the border rounded overflowing -> rounded-3xl overflow-hidden
             containerClassName="bg-emerald-900 rounded-3xl overflow-hidden"
             colors={[phaseOneColor]}
           />
@@ -70,14 +68,10 @@ function Approach () {
         >
           <CanvasRevealEffect
             animationSpeed={3}
-            // change bg-black to bg-pink-900
             containerClassName="bg-pink-900 rounded-3xl overflow-hidden"
             colors={phaseTwoColors}
             dotSize={2}
           />
-          {/* Radial gradient for the cute fade */}
-          {/* remove this one */}
-          {/* <div className="absolute inset-0 [mask-image:radial-gradient(400px_at_center,white,transparent)] bg-black/50 dark:bg-black/90" /> */}
         </Card>
         <Card
           title="Evaluate & document"
@@ -101,7 +95,6 @@ const Card = ({
   title,
   icon,
   children,
-  // add this one for the desc
   des,
 }: {
   title: string;
@@ -119,14 +112,12 @@ const Card = ({
       tabIndex={0}
       role="group"
       aria-label={title}
-      // change h-[30rem] to h-[35rem], add rounded-3xl
       className="light-card approach-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] border border-[var(--line-strong)] group/canvas-card flex items-center justify-center
        max-w-sm w-full mx-auto p-4 relative lg:h-[35rem] rounded-3xl "
       style={{
         background: "var(--surface)",
       }}
     >
-      {/* change to h-10 w-10 , add opacity-30  */}
       <Icon className="approach-corner-mark absolute h-10 w-10 -top-3 -left-3 text-[var(--ink)] opacity-30" />
       <Icon className="approach-corner-mark absolute h-10 w-10 -bottom-3 -left-3 text-[var(--ink)] opacity-30" />
       <Icon className="approach-corner-mark absolute h-10 w-10 -top-3 -right-3 text-[var(--ink)] opacity-30" />
@@ -146,22 +137,18 @@ const Card = ({
 
       <div className="approach-content relative z-20 px-10">
         <div
-          // add this for making it center
-          // absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]
           className="approach-phase text-center group-hover/canvas-card:-translate-y-4 group-focus-within/canvas-card:-translate-y-4 absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]
         group-hover/canvas-card:opacity-0 transition duration-200 min-w-40 mx-auto flex items-center justify-center"
         >
           {icon}
         </div>
         <h2
-          // change text-3xl, add text-center
           className="approach-title text-[var(--ink)] text-center text-3xl opacity-0 group-hover/canvas-card:opacity-100 group-focus-within/canvas-card:opacity-100
          relative z-10 mt-4 font-bold
          group-hover/canvas-card:-translate-y-2 group-focus-within/canvas-card:-translate-y-2 transition duration-200"
         >
           {title}
         </h2>
-        {/* add this one for the description */}
         <p
           className="approach-description text-sm opacity-0 group-hover/canvas-card:opacity-100 group-focus-within/canvas-card:opacity-100
          relative z-10 mt-4 text-center text-[var(--blue-muted)]
@@ -173,14 +160,9 @@ const Card = ({
     </motion.div>
   );
 };
-// add order prop for the Phase number change
 const AceternityIcon = ({ order }: { order: string }) => {
   return (
     <div>
-      {/* this btn is from https://ui.aceternity.com/components/tailwindcss-buttons border magic */}
-      {/* change rounded-lg, text-purple px-5 py-2 */}
-      {/* remove focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 cuz we don't need to focus */}
-      {/* remove text-sm font-medium h-12 , add font-bold text-2xl */}
       <span className="approach-phase-button relative inline-flex overflow-hidden rounded-full p-[1px] ">
         <span
           className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[var(--accent-ring)]"
@@ -193,24 +175,6 @@ const AceternityIcon = ({ order }: { order: string }) => {
         </span>
       </span>
     </div>
-    // remove the svg and add the button
-    // <svg
-    //   width="66"
-    //   height="65"
-    //   viewBox="0 0 66 65"
-    //   fill="none"
-    //   xmlns="http://www.w3.org/2000/svg"
-    //   className="h-10 w-10 text-black dark:text-white group-hover/canvas-card:text-white "
-    // >
-    //   <path
-    //     d="M8 8.05571C8 8.05571 54.9009 18.1782 57.8687 30.062C60.8365 41.9458 9.05432 57.4696 9.05432 57.4696"
-    //     stroke="currentColor"
-    //     strokeWidth="15"
-    //     strokeMiterlimit="3.86874"
-    //     strokeLinecap="round"
-    //     style={{ mixBlendMode: "darken" }}
-    //   />
-    // </svg>
   );
 };
 

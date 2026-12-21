@@ -1,52 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shiva Jadaun Portfolio
 
-## Getting Started
+Portfolio of Shiva Jadaun, a B.Tech Electrical Engineering student at MNNIT Allahabad.
 
-First, run the development server:
+## Features
+
+- Dark and light themes with a toggle
+- Interactive tech tree
+- Project cards with a technology filter
+- Responsive layout
+
+## Tech stack
+
+Next.js, React, TypeScript, Tailwind CSS, Motion (`motion/react`), Three.js, React Three Fiber, and next-themes.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/` — App Router layout, page, theme provider, and global styles
+- `src/components/` — Portfolio sections
+- `src/components/ui/` — Shared components and interactive effects
+- `src/data/` — Project, technology, and globe data
+- `src/lib/` — Shared utility functions
+- `public/` — Project images and static assets
 
-## Learn More
+## Credits
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-# Next Themes
-
-# React Icons
-
-# Accertinity UI
-
-# Globe
-
-# React-Lottie
-// npm install react-lottie
-// npm install --save-div @types/react-lottie
-
-# Sentry 
-// for checking project smooth performance and feedback from user
+Original layout inspired by the Next.js portfolio tutorial by JavaScript Mastery. Content, theming and customizations by Shiva Jadaun. UI components adapted from Aceternity UI.

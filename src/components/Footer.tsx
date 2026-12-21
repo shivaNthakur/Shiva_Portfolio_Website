@@ -23,7 +23,6 @@ function Footer ()  {
       viewport={{ once: true, amount: 0.1 }}
       variants={shouldReduceMotion ? undefined : revealItemVariants}
     >
-      {/* background grid */}
       <div className="dark-only-footer-grid w-full absolute left-0 -bottom-72 min-h-96">
         <Image
           src="/footer-grid.svg"

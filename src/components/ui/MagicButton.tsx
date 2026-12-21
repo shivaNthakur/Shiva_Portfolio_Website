@@ -19,7 +19,12 @@ function MagicButton({
 
   if (href) {
     return (
-      <a className={className} href={href}>
+      <a
+        className={className}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {content}
       </a>
     );
