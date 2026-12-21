@@ -57,7 +57,7 @@ export const FloatingNav = ({
           duration: 0.2,
         }}
         className={cn(
-          "flex max-w-fit fixed top-10 inset-x-0 mx-auto border rounded-full shadow-[var(--nav-shadow)] z-[5000] px-6 sm:px-10 py-4 sm:py-5 items-center justify-center space-x-4 border-[var(--line-strong)] bg-black-100",
+          "floating-navbar flex max-w-fit fixed top-10 inset-x-0 mx-auto border rounded-full shadow-[var(--nav-shadow)] z-[5000] px-6 sm:px-10 py-4 sm:py-5 items-center justify-center space-x-4 border-[var(--line-strong)] bg-black-100",
           className
         )}
       >
@@ -66,7 +66,7 @@ export const FloatingNav = ({
             key={`link=${idx}`}
             href={navItem.link}
             className={cn(
-              "relative dark:text-neutral-50 items-center flex space-x-1 text-neutral-600 dark:hover:text-neutral-300 hover:text-neutral-500"
+              "nav-link relative dark:text-neutral-50 items-center flex space-x-1 text-neutral-600 dark:hover:text-neutral-300 hover:text-neutral-500"
             )}
           >
             <span className="block sm:hidden">{navItem.icon}</span>

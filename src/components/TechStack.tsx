@@ -30,6 +30,7 @@ const TechStack = () => {
       viewport={{ once: true, amount: 0.15 }}
       variants={sectionVariants}
     >
+      <p className="figure-label">FIG. 02 — TECH STACK</p>
       <h2 className="mb-10 text-center text-4xl font-bold md:text-5xl">
         My tech <span className="text-purple">stack</span>
       </h2>
@@ -42,7 +43,7 @@ const TechStack = () => {
           <motion.article
             key={group.title}
             variants={cardVariants}
-            className="h-full rounded-3xl border border-white/[.1] p-6 shadow-input transition-shadow hover:shadow-xl"
+            className="light-card tech-stack-card h-full rounded-3xl border border-white/[.1] p-6 shadow-input transition-shadow hover:shadow-xl"
             style={{
               background: "var(--surface-gradient)",
             }}
@@ -56,7 +57,7 @@ const TechStack = () => {
                   key={item}
                   whileHover={{ y: -2, scale: 1.03 }}
                   transition={{ duration: 0.15 }}
-                  className="max-w-full whitespace-normal break-words rounded-full border border-purple/30 bg-[var(--surface-2)] px-3 py-1.5 text-sm leading-5 text-white-200"
+                  className="tech-chip max-w-full whitespace-normal break-words rounded-full border border-purple/30 bg-[var(--surface-2)] px-3 py-1.5 text-sm leading-5 text-white-200"
                 >
                   {item}
                 </motion.span>

@@ -25,7 +25,8 @@ function Approach () {
   const phaseThreeColor = readRgbToken("--phase-three-dot", [125, 211, 252]);
 
   return (
-    <section className="w-full py-20">
+    <section className="w-full py-20" id="approach">
+      <p className="figure-label">FIG. 03 — HOW I BUILD</p>
       <h1 className="font-bold text-4xl md:text-5xl text-center">
         How I <span className="text-purple">build</span>
       </h1>
@@ -95,17 +96,17 @@ const Card = ({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       // change h-[30rem] to h-[35rem], add rounded-3xl
-      className="border border-[var(--line-strong)] group/canvas-card flex items-center justify-center
+      className="light-card approach-card border border-[var(--line-strong)] group/canvas-card flex items-center justify-center
        max-w-sm w-full mx-auto p-4 relative lg:h-[35rem] rounded-3xl "
       style={{
         background: "var(--surface)",
       }}
     >
       {/* change to h-10 w-10 , add opacity-30  */}
-      <Icon className="absolute h-10 w-10 -top-3 -left-3 text-[var(--ink)] opacity-30" />
-      <Icon className="absolute h-10 w-10 -bottom-3 -left-3 text-[var(--ink)] opacity-30" />
-      <Icon className="absolute h-10 w-10 -top-3 -right-3 text-[var(--ink)] opacity-30" />
-      <Icon className="absolute h-10 w-10 -bottom-3 -right-3 text-[var(--ink)] opacity-30" />
+      <Icon className="approach-corner-mark absolute h-10 w-10 -top-3 -left-3 text-[var(--ink)] opacity-30" />
+      <Icon className="approach-corner-mark absolute h-10 w-10 -bottom-3 -left-3 text-[var(--ink)] opacity-30" />
+      <Icon className="approach-corner-mark absolute h-10 w-10 -top-3 -right-3 text-[var(--ink)] opacity-30" />
+      <Icon className="approach-corner-mark absolute h-10 w-10 -bottom-3 -right-3 text-[var(--ink)] opacity-30" />
 
       <AnimatePresence>
         {hovered && (
@@ -119,18 +120,18 @@ const Card = ({
         )}
       </AnimatePresence>
 
-      <div className="relative z-20 px-10">
+      <div className="approach-content relative z-20 px-10">
         <div
           // add this for making it center
           // absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]
-          className="text-center group-hover/canvas-card:-translate-y-4 absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] 
+          className="approach-phase text-center group-hover/canvas-card:-translate-y-4 absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]
         group-hover/canvas-card:opacity-0 transition duration-200 min-w-40 mx-auto flex items-center justify-center"
         >
           {icon}
         </div>
         <h2
           // change text-3xl, add text-center
-          className="text-[var(--ink)] text-center text-3xl opacity-0 group-hover/canvas-card:opacity-100
+          className="approach-title text-[var(--ink)] text-center text-3xl opacity-0 group-hover/canvas-card:opacity-100
          relative z-10 mt-4 font-bold
          group-hover/canvas-card:-translate-y-2 transition duration-200"
         >
@@ -138,7 +139,7 @@ const Card = ({
         </h2>
         {/* add this one for the description */}
         <p
-          className="text-sm opacity-0 group-hover/canvas-card:opacity-100
+          className="approach-description text-sm opacity-0 group-hover/canvas-card:opacity-100
          relative z-10 mt-4 text-center text-[var(--blue-muted)]
          group-hover/canvas-card:-translate-y-2 transition duration-200"
         >
@@ -156,7 +157,7 @@ const AceternityIcon = ({ order }: { order: string }) => {
       {/* change rounded-lg, text-purple px-5 py-2 */}
       {/* remove focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 cuz we don't need to focus */}
       {/* remove text-sm font-medium h-12 , add font-bold text-2xl */}
-      <button className="relative inline-flex overflow-hidden rounded-full p-[1px] ">
+      <button className="approach-phase-button relative inline-flex overflow-hidden rounded-full p-[1px] ">
         <span
           className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[var(--accent-ring)]"
         />

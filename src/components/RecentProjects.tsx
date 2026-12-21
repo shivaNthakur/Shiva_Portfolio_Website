@@ -9,6 +9,7 @@ import { PinContainer } from "./ui/3d-pin";
 const RecentProjects = () => {
   return (
     <div className="py-20" id="projects">
+      <p className="figure-label">FIG. 01 — PROJECTS</p>
       <h1 className="font-bold text-4xl md:text-5xl text-center">
         My <span className="text-purple">projects</span>
       </h1>
@@ -21,11 +22,11 @@ const RecentProjects = () => {
             <PinContainer
               title={item.title}
               href={item.link}
-              containerClassName="w-full"
+              containerClassName="w-full project-card-shell"
             >
               <div className="relative flex w-full items-center justify-center overflow-hidden h-[20vh] lg:h-[30vh] mb-10">
                 <div
-                  className="absolute inset-0 overflow-hidden lg:rounded-3xl"
+                  className="project-screen absolute inset-0 overflow-hidden lg:rounded-3xl"
                   style={{ backgroundColor: "var(--surface-panel)" }}
                 >
                   <Image
@@ -43,7 +44,7 @@ const RecentProjects = () => {
                   fill
                   unoptimized
                   sizes="(max-width: 640px) 80vw, 24rem"
-                  className="z-10 object-contain p-2"
+                  className="project-preview z-10 object-contain p-2"
                 />
               </div>
 
@@ -52,7 +53,7 @@ const RecentProjects = () => {
                   {item.title}
                 </h2>
                 {item.status && (
-                  <span className="shrink-0 rounded-full border border-purple/40 px-2 py-1 text-[10px] text-purple">
+                  <span className="project-status shrink-0 rounded-full border border-purple/40 px-2 py-1 text-[10px] text-purple">
                     {item.status}
                   </span>
                 )}
@@ -74,7 +75,7 @@ const RecentProjects = () => {
                     <span
                       key={technology.name}
                       title={technology.name}
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/[.2] bg-black p-1.5"
+                      className="tech-chip tech-icon-frame flex h-7 w-7 items-center justify-center rounded-full border border-white/[.2] bg-black p-1.5"
                     >
                       <Image
                         src={technology.icon}
@@ -88,7 +89,7 @@ const RecentProjects = () => {
                   ) : (
                     <span
                       key={technology.name}
-                      className="rounded-full border border-white/[.2] px-2 py-1 text-[10px] leading-4 text-white/80"
+                      className="tech-chip rounded-md border border-white/[.2] px-2 py-1 text-[10px] leading-4 text-white/80"
                     >
                       {technology.name}
                     </span>
@@ -98,7 +99,7 @@ const RecentProjects = () => {
 
               {item.link && (
                 <div className="mt-4 flex items-center justify-end">
-                  <p className="flex items-center text-sm text-purple">
+                  <p className="tech-caption flex items-center text-sm text-purple">
                     View on GitHub
                     <FaLocationArrow className="ms-3 text-[var(--accent)]" />
                   </p>

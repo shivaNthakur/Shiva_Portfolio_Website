@@ -36,13 +36,13 @@
   --spotlight-blue: rgba(30, 158, 106, 0.2);
   --shadow-strong: rgba(11, 27, 51, 0.15);
   --nav-shadow: 0px 2px 3px -1px rgba(11, 27, 51, 0.08), 0px 1px 0px 0px rgba(11, 27, 51, 0.02), 0px 0px 0px 1px rgba(11, 27, 51, 0.08);
-  --phase-one: #D9EAE0;
-  --phase-two: #F9DBE5;
-  --phase-three: #D9EEFD;
+  --phase-one: #E9EEF5;
+  --phase-two: #DCE7FF;
+  --phase-three: #E9EEF5;
   --phase-one-dot: 47, 91, 255;
   --phase-two-dot-one: 217, 130, 43;
   --phase-two-dot-two: 47, 91, 255;
-  --phase-three-dot: 30, 158, 106;
+  --phase-three-dot: 47, 91, 255;
   --globe-base: #DCE4EF;
   --globe-atmosphere: #2F5BFF;
   --globe-polygon: rgba(11, 27, 51, 0.25);
@@ -241,4 +241,381 @@
   --animate-fourth: moveHorizontal 40s ease infinite;
   --animate-fifth: moveInCircle 20s ease infinite;
   --animate-scroll: scroll var(--animation-duration,40s) var(--animation-direction,forwards) linear infinite;
+}
+
+html.light body {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+html.light body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(11, 27, 51, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 27, 51, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, rgba(0, 0, 0, 0.72) 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 0%, rgba(0, 0, 0, 0.72) 58%, transparent 100%);
+}
+
+.figure-label {
+  display: none;
+}
+
+html.light .figure-label {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--ink-muted);
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-align: center;
+}
+
+html.light .hero-kicker,
+html.light .tech-caption,
+html.light .footer-copy {
+  font-family: var(--font-ibm-plex-mono), monospace;
+}
+
+html.light .light-card {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(11, 27, 51, 0.85) !important;
+  border-radius: 14px !important;
+  background: var(--surface) !important;
+  box-shadow:
+    0 1px 0 rgba(11, 27, 51, 0.06),
+    0 14px 30px -14px rgba(11, 27, 51, 0.22);
+  color: var(--ink);
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+html.light .light-card::before {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(var(--ink), var(--ink)) left 3px top 8px / 11px 1px,
+    linear-gradient(var(--ink), var(--ink)) left 8px top 3px / 1px 11px,
+    linear-gradient(var(--ink), var(--ink)) right 3px top 8px / 11px 1px,
+    linear-gradient(var(--ink), var(--ink)) right 8px top 3px / 1px 11px,
+    linear-gradient(var(--ink), var(--ink)) left 3px bottom 8px / 11px 1px,
+    linear-gradient(var(--ink), var(--ink)) left 8px bottom 3px / 1px 11px,
+    linear-gradient(var(--ink), var(--ink)) right 3px bottom 8px / 11px 1px,
+    linear-gradient(var(--ink), var(--ink)) right 8px bottom 3px / 1px 11px;
+  background-repeat: no-repeat;
+}
+
+html.light .light-card::after {
+  position: absolute;
+  z-index: 31;
+  right: 12px;
+  bottom: 0;
+  left: 12px;
+  height: 2px;
+  background: var(--accent-2);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+html.light .light-card:hover,
+html.light .light-card:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow:
+    0 1px 0 rgba(11, 27, 51, 0.06),
+    0 16px 34px -14px rgba(11, 27, 51, 0.24);
+  transform: translateY(-3px);
+}
+
+html.light .light-card:hover::after,
+html.light .light-card:focus-within::after {
+  transform: scaleX(1);
+}
+
+html.light .project-card-shell {
+  transition: transform 200ms ease;
+}
+
+html.light .project-card-shell:hover,
+html.light .project-card-shell:focus-within {
+  transform: translateY(-3px);
+}
+
+html.light .project-card-perspective {
+  perspective: none !important;
+  transform: none !important;
+}
+
+html.light .project-card {
+  transform: translate(-50%, -50%) !important;
+}
+
+html.light .project-card-shell:hover .light-card,
+html.light .project-card-shell:focus-within .light-card {
+  border-color: var(--accent) !important;
+}
+
+html.light .project-card-shell .light-card:hover,
+html.light .project-card-shell .light-card:focus-within {
+  transform: none;
+}
+
+html.light .project-card-shell:hover .light-card::after,
+html.light .project-card-shell:focus-within .light-card::after {
+  transform: scaleX(1);
+}
+
+html.light .tech-stack-card:hover,
+html.light .tech-stack-card:focus-within {
+  transform: translateY(-3px) !important;
+}
+
+html.light .project-screen {
+  border: 3px solid #14243a;
+  border-radius: 14px;
+  background: #0b1b33 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 4px 12px rgba(11, 27, 51, 0.16);
+}
+
+html.light .project-preview {
+  top: 3px !important;
+  right: 3px !important;
+  bottom: 3px !important;
+  left: 3px !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+html.light .project-status {
+  border-color: rgba(30, 158, 106, 0.4);
+  border-radius: 0.375rem;
+  background: rgba(30, 158, 106, 0.08);
+  color: #16784f;
+  font-family: var(--font-ibm-plex-mono), monospace;
+}
+
+html.light .tech-chip {
+  border: 1px solid var(--ink);
+  border-radius: 0.375rem;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-ibm-plex-mono), monospace;
+  transition: border-color 160ms ease;
+}
+
+html.light .tech-chip:hover,
+html.light .tech-chip:focus-visible {
+  border-color: var(--accent);
+}
+
+html.light .tech-icon-frame {
+  border-color: rgba(11, 27, 51, 0.2);
+  background: #0b1b33;
+}
+
+html.light .floating-navbar {
+  top: 1rem;
+  padding-block: 0.5rem;
+  border: 1px solid rgba(11, 27, 51, 0.45);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(11, 27, 51, 0.12);
+}
+
+html.light .nav-link:hover,
+html.light .nav-link:focus-visible {
+  color: var(--accent);
+}
+
+html.light .pin-label {
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  box-shadow: 0 3px 12px rgba(11, 27, 51, 0.12);
+}
+
+html.light .pin-label > span:first-child {
+  color: var(--ink);
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-weight: 500;
+}
+
+html.light .magic-button > span:first-child {
+  display: none;
+}
+
+html.light .magic-button > span:nth-child(2) {
+  border: 1px solid transparent;
+  background: var(--accent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #fff !important;
+  backdrop-filter: none;
+}
+
+html.light .magic-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+html.light .magic-button-secondary > span:nth-child(2) {
+  border-color: var(--ink);
+  background: var(--surface) !important;
+  box-shadow: none;
+  color: var(--ink) !important;
+}
+
+html.light .hero-circuit {
+  display: block;
+}
+
+.hero-circuit {
+  display: none;
+}
+
+html.light .hero-circuit path {
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: draw-circuit 2s ease-out 0.2s forwards;
+}
+
+@keyframes draw-circuit {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.light .hero-circuit path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+html.light .approach-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+html.light .approach-corner-mark {
+  display: none;
+}
+
+html.light .approach-card {
+  height: auto !important;
+  min-height: 22rem;
+}
+
+html.light .approach-phase {
+  position: static;
+  display: block;
+  transform: none;
+}
+
+html.light .approach-phase button {
+  overflow: visible;
+  padding: 0;
+}
+
+html.light .approach-phase button > span:first-child {
+  display: none;
+}
+
+html.light .approach-phase button > span:last-child {
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--surface-2);
+  color: #2148d0;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.6rem;
+  backdrop-filter: none;
+}
+
+html.light .approach-title,
+html.light .approach-description {
+  opacity: 1;
+  transform: none;
+}
+
+html.light .approach-title {
+  margin-top: 0;
+  color: var(--ink);
+}
+
+html.light .approach-description {
+  margin-top: 0;
+  color: var(--ink-muted);
+}
+
+html.light .canvas-reveal-gradient {
+  display: none;
+}
+
+html.light .footer-section {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+html.light .dark-only-footer-grid {
+  display: none;
+}
+
+html.light .bento-gradient {
+  display: none;
+}
+
+html.light .footer-section::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 15px,
+    rgba(11, 27, 51, 0.36) 15px,
+    rgba(11, 27, 51, 0.36) 16px,
+    transparent 16px,
+    transparent 31px
+  );
+  content: "";
+  opacity: 0.55;
+}
+
+html.light .footer-copy,
+html.light .social-link {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.75rem;
+}
+
+html.light .social-link {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+html.light .social-link img {
+  filter: brightness(0) saturate(100%);
 }

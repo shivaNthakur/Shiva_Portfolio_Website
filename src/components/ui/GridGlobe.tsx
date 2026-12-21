@@ -41,11 +41,14 @@ const GridGlobe = () => {
     autoRotate: true,
     autoRotateSpeed: 0.5,
   };
-  const colors = [
-    getThemeColor("--globe-arc-one", fallbackColor("#06b6d4", "#D9822B")),
-    getThemeColor("--globe-arc-two", fallbackColor("#3b82f6", "#2F5BFF")),
-    getThemeColor("--globe-arc-three", fallbackColor("#6366f1", "#1E9E6A")),
-  ];
+  const colors =
+    activeTheme === "light"
+      ? [getThemeColor("--accent", "#2F5BFF")]
+      : [
+          getThemeColor("--globe-arc-one", "#06b6d4"),
+          getThemeColor("--globe-arc-two", "#3b82f6"),
+          getThemeColor("--globe-arc-three", "#6366f1"),
+        ];
   const sampleArcs = [
     {
       order: 1,

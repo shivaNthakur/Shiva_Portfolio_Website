@@ -14,7 +14,7 @@ function Hero() {
        *  UI: Spotlights
        *  Link: https://ui.aceternity.com/components/spotlight
        */}
-      <div>
+      <div className="hidden dark:block">
         <Spotlight
           className="-top-40 -left-10 md:-left-32 md:-top-20 h-screen"
           fill="var(--spotlight-white)"
@@ -29,7 +29,7 @@ function Hero() {
         />
       </div>
 
-        <div className="absolute top-0 left-0 flex h-screen w-full items-center justify-center bg-[var(--bg)]">
+        <div className="hidden dark:flex absolute top-0 left-0 h-screen w-full items-center justify-center bg-[var(--bg)]">
       <div
         className={cn(
           "absolute inset-0",
@@ -44,9 +44,24 @@ function Hero() {
     </div>
         
         <div className="flex justify-center relative my-20 z-10">
-      <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
+      <svg
+        aria-hidden="true"
+        className="hero-circuit pointer-events-none absolute left-1/2 top-1/2 z-0 h-56 w-[min(100vw,900px)] -translate-x-1/2 -translate-y-1/2"
+        viewBox="0 0 1200 360"
+        fill="none"
+      >
+        <path
+          d="M24 250H250V110H430L505 185H690V80H845L925 160H1176"
+          stroke="var(--accent-2)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity="0.36"
+        />
+      </svg>
+      <div className="relative z-10 max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
         
-        <h2 className="uppercase tracking-widest text-xs text-center text-blue-100 max-w-[20rem]">
+        <h2 className="hero-kicker uppercase tracking-widest text-xs text-center text-blue-100 max-w-[20rem]">
           AI / ML · BACKEND · ROBOTICS
         </h2>
         

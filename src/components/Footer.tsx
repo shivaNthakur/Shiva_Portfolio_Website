@@ -10,7 +10,7 @@ function Footer ()  {
   return (
     <footer className="w-full pt-20 pb-10" id="contact">
       {/* background grid */}
-      <div className="w-full absolute left-0 -bottom-72 min-h-96">
+      <div className="dark-only-footer-grid w-full absolute left-0 -bottom-72 min-h-96">
         <Image
           src="/footer-grid.svg"
           alt="grid"
@@ -21,7 +21,8 @@ function Footer ()  {
         />
       </div>
 
-      <div className="flex flex-col items-center">
+      <div className="footer-section flex flex-col items-center">
+        <p className="figure-label">FIG. 04 — CONTACT</p>
         <h1 className="font-bold text-4xl md:text-5xl text-center lg:max-w-[45vw]">
           Let&apos;s build <span className="text-purple">something</span>{" "}
           together
@@ -41,7 +42,7 @@ function Footer ()  {
         )}
       </div>
       <div className="flex mt-16 md:flex-row flex-col justify-between items-center">
-        <p className="md:text-base text-sm md:font-normal font-light">
+        <p className="footer-copy md:text-base text-sm md:font-normal font-light">
           Copyright © {new Date().getFullYear()} SHIVA JADAUN
         </p>
 
@@ -56,7 +57,7 @@ function Footer ()  {
                 rel="noopener noreferrer"
                 aria-label={info.name}
                 title={info.name}
-                className="w-10 h-10 cursor-pointer flex justify-center items-center backdrop-filter backdrop-blur-lg saturate-180 bg-opacity-75 bg-black-200 rounded-lg border border-black-300"
+                className="social-link w-10 h-10 cursor-pointer flex justify-center items-center backdrop-filter backdrop-blur-lg saturate-180 bg-opacity-75 bg-black-200 rounded-lg border border-black-300"
               >
                 {info.img ? (
                   <Image
