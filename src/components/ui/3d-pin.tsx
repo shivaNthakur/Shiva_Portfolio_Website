@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
@@ -19,17 +19,42 @@ export const PinContainer = ({
   containerClassName?: string;
 }) => {
   const shouldReduceMotion = usePrefersReducedMotion();
+  const borderRef = useRef<HTMLSpanElement>(null);
+  const [isInView, setIsInView] = useState(false);
   const [transform, setTransform] = useState(
     "rotateX(0deg) translateY(0px) scale(1)",
   );
 
   const onMouseEnter = () => {
     if (!shouldReduceMotion) {
-      setTransform("rotateX(5deg) translateY(-4px) scale(0.995)");
+      setTransform(
+        "rotateX(8deg) rotateY(-2deg) translateY(-4px) scale(0.995)",
+      );
     }
   };
   const onMouseLeave = () => {
     setTransform("rotateX(0deg) translateY(0px) scale(1)");
+  };
+
+  useEffect(() => {
+    const border = borderRef.current;
+    if (!border) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsInView(entry.isIntersecting);
+    });
+    observer.observe(border);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const onBlur = (event: React.FocusEvent<HTMLElement>) => {
+    if (
+      !(event.relatedTarget instanceof Node) ||
+      !event.currentTarget.contains(event.relatedTarget)
+    ) {
+      onMouseLeave();
+    }
   };
 
   const content = (
@@ -42,8 +67,15 @@ export const PinContainer = ({
           transform: shouldReduceMotion ? "none" : transform,
           transformStyle: "preserve-3d",
         }}
-        className="light-card project-card relative z-10 flex h-full w-full flex-col items-stretch overflow-hidden rounded-2xl border border-white/[0.1] p-4 shadow-[0_8px_16px_var(--shadow-strong)] transition duration-300"
+        className="light-card project-card relative z-10 flex h-full w-full flex-col items-stretch rounded-2xl border border-white/[0.1] p-4 shadow-[0_8px_16px_var(--shadow-strong)] transition duration-300"
       >
+        <span
+          ref={borderRef}
+          aria-hidden="true"
+          className="project-traveling-border"
+          data-in-view={isInView}
+        />
+        <span aria-hidden="true" className="project-hover-glow" />
         <div className={cn("relative z-10 flex h-full w-full flex-col", className)}>
           {children}
         </div>
@@ -64,6 +96,8 @@ export const PinContainer = ({
         aria-label={title}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
+        onFocus={onMouseEnter}
+        onBlur={onBlur}
       >
         {content}
       </div>
@@ -75,6 +109,8 @@ export const PinContainer = ({
       className={containerClasses}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      onFocus={onMouseEnter}
+      onBlur={onBlur}
       href={href}
       target="_blank"
       rel="noopener noreferrer"

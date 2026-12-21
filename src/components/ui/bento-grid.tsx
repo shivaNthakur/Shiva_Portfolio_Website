@@ -62,6 +62,7 @@ export const BentoGridItem = ({
   const [copied, setCopied] = useState(false);
   const shouldReduceMotion = usePrefersReducedMotion();
   const isCogniGuardCard = id === 1;
+  const isRobotCard = id === 4;
 
   const handleCopy = () => {
     const text = "shjadoniva@gmail.com";
@@ -77,6 +78,7 @@ export const BentoGridItem = ({
         "light-card bento-card row-span-1 relative overflow-hidden rounded-3xl border border-white/[0.1] group/bento hover:shadow-xl transition duration-200 shadow-input dark:shadow-none justify-between flex flex-col space-y-4",
         isCogniGuardCard &&
           "min-h-[26rem] sm:min-h-[28rem] md:min-h-[30rem] lg:min-h-[60vh]",
+        isRobotCard && "robot-bento-card",
         className
       )}
       style={{
@@ -84,11 +86,26 @@ export const BentoGridItem = ({
       }}
     >
       {/* add img divs */}
+      {isRobotCard && (
+        <div className="robot-bento-background" aria-hidden="true">
+          <Image
+            src="/robot-bg.webp"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            loading="lazy"
+            className="robot-bento-image"
+          />
+          <div className="robot-bento-overlay" />
+        </div>
+      )}
       <div
         className={cn(
           "h-full",
           id === 6 && "flex justify-center",
           isCogniGuardCard && "flex min-h-0 flex-1 flex-col",
+          isRobotCard && "relative z-10",
         )}
       >
         {img &&
